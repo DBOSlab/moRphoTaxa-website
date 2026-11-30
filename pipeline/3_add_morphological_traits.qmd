@@ -89,7 +89,7 @@ Character arguments used to add taxon-specific traits. Currently available prese
 -   `"asteraceae"`
 -   `"bryophyta"`
 -   `"cactaceae"`
--   `"caesalpinioidae"`
+-   `"caesalpinioideae"`
 -   `"orchidaceae"`
 -   `"papilionoideae"`
 -   `"passifloraceae"`
