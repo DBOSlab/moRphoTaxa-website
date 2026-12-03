@@ -294,17 +294,18 @@ morph_kruskal(analysis_data = morphmatrix,
 
 ### morph_lda()
 
-Linear Discriminant Analysis (`MASS::lda`), plotted on the requested discriminant axes with confidence ellipses; missing values can be imputed before fitting.
+Linear Discriminant Analysis (`MASS::lda`), plotted on the requested discriminant axes with confidence ellipses, cross-validation and permutation tests; missing values can be imputed before fitting.
 
 ```{r eval = FALSE}
 
 morph_lda(analysis_data = morphmatrix,
           lda_blocks = "all",
-          lda_group = "taxon",
           lda_lds = c("LD1", "LD2"),
           lda_ellipse = 0.95,
           lda_min_n = 3,
           lda_impute = "mean",
+          lda_cv = TRUE,
+          lda_perm = 999,
           save_xlsx = TRUE,
           file_formats = "jpeg",
           verbose = TRUE)
@@ -312,6 +313,8 @@ morph_lda(analysis_data = morphmatrix,
 
 -   **`lda_lds`** — which discriminant axes to plot.
 -   **`lda_impute`** — imputation strategy for missing trait values (e.g. `"mean"`, or `"none"`/`NULL` to drop incomplete cases, depending on the implementation).
+-   **`lda_cv`** — runs a cross-validation test to assess classification performance.
+-   **`lda_perm`** — number of permutations to assess the cross-validation significance.
 
 ### morph_cva()
 

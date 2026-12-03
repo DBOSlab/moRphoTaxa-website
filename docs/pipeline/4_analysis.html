@@ -757,22 +757,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="morph_lda" class="level3">
 <h3 class="anchored" data-anchor-id="morph_lda">morph_lda()</h3>
-<p>Linear Discriminant Analysis (<code>MASS::lda</code>), plotted on the requested discriminant axes with confidence ellipses; missing values can be imputed before fitting.</p>
+<p>Linear Discriminant Analysis (<code>MASS::lda</code>), plotted on the requested discriminant axes with confidence ellipses, cross-validation and permutation tests; missing values can be imputed before fitting.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">morph_lda</span>(<span class="at">analysis_data =</span> morphmatrix,</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_blocks =</span> <span class="st">"all"</span>,</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_group =</span> <span class="st">"taxon"</span>,</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_lds =</span> <span class="fu">c</span>(<span class="st">"LD1"</span>, <span class="st">"LD2"</span>),</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_ellipse =</span> <span class="fl">0.95</span>,</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_min_n =</span> <span class="dv">3</span>,</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_impute =</span> <span class="st">"mean"</span>,</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>          <span class="at">save_xlsx =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>          <span class="at">file_formats =</span> <span class="st">"jpeg"</span>,</span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>          <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_lds =</span> <span class="fu">c</span>(<span class="st">"LD1"</span>, <span class="st">"LD2"</span>),</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_ellipse =</span> <span class="fl">0.95</span>,</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_min_n =</span> <span class="dv">3</span>,</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_impute =</span> <span class="st">"mean"</span>,</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_cv =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_perm =</span> <span class="dv">999</span>,</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>          <span class="at">save_xlsx =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>          <span class="at">file_formats =</span> <span class="st">"jpeg"</span>,</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>          <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li><strong><code>lda_lds</code></strong> — which discriminant axes to plot.</li>
 <li><strong><code>lda_impute</code></strong> — imputation strategy for missing trait values (e.g.&nbsp;<code>"mean"</code>, or <code>"none"</code>/<code>NULL</code> to drop incomplete cases, depending on the implementation).</li>
+<li><strong><code>lda_cv</code></strong> — runs a cross-validation test to assess classification performance.</li>
+<li><strong><code>lda_perm</code></strong> — number of permutations to assess the cross-validation significance.</li>
 </ul>
 </section>
 <section id="morph_cva" class="level3">
@@ -1755,237 +1758,240 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb26-294"><a href="#cb26-294" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-295"><a href="#cb26-295" aria-hidden="true" tabindex="-1"></a><span class="fu">### morph_lda()</span></span>
 <span id="cb26-296"><a href="#cb26-296" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-297"><a href="#cb26-297" aria-hidden="true" tabindex="-1"></a>Linear Discriminant Analysis (<span class="in">`MASS::lda`</span>), plotted on the requested discriminant axes with confidence ellipses; missing values can be imputed before fitting.</span>
+<span id="cb26-297"><a href="#cb26-297" aria-hidden="true" tabindex="-1"></a>Linear Discriminant Analysis (<span class="in">`MASS::lda`</span>), plotted on the requested discriminant axes with confidence ellipses, cross-validation and permutation tests; missing values can be imputed before fitting.</span>
 <span id="cb26-298"><a href="#cb26-298" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-299"><a href="#cb26-299" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
 <span id="cb26-300"><a href="#cb26-300" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-301"><a href="#cb26-301" aria-hidden="true" tabindex="-1"></a><span class="fu">morph_lda</span>(<span class="at">analysis_data =</span> morphmatrix,</span>
 <span id="cb26-302"><a href="#cb26-302" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_blocks =</span> <span class="st">"all"</span>,</span>
-<span id="cb26-303"><a href="#cb26-303" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_group =</span> <span class="st">"taxon"</span>,</span>
-<span id="cb26-304"><a href="#cb26-304" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_lds =</span> <span class="fu">c</span>(<span class="st">"LD1"</span>, <span class="st">"LD2"</span>),</span>
-<span id="cb26-305"><a href="#cb26-305" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_ellipse =</span> <span class="fl">0.95</span>,</span>
-<span id="cb26-306"><a href="#cb26-306" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_min_n =</span> <span class="dv">3</span>,</span>
-<span id="cb26-307"><a href="#cb26-307" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_impute =</span> <span class="st">"mean"</span>,</span>
-<span id="cb26-308"><a href="#cb26-308" aria-hidden="true" tabindex="-1"></a>          <span class="at">save_xlsx =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb26-309"><a href="#cb26-309" aria-hidden="true" tabindex="-1"></a>          <span class="at">file_formats =</span> <span class="st">"jpeg"</span>,</span>
-<span id="cb26-310"><a href="#cb26-310" aria-hidden="true" tabindex="-1"></a>          <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb26-311"><a href="#cb26-311" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-312"><a href="#cb26-312" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-313"><a href="#cb26-313" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`lda_lds`** — which discriminant axes to plot.</span>
-<span id="cb26-314"><a href="#cb26-314" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`lda_impute`** — imputation strategy for missing trait values (e.g. <span class="in">`"mean"`</span>, or <span class="in">`"none"`</span>/<span class="in">`NULL`</span> to drop incomplete cases, depending on the implementation).</span>
-<span id="cb26-315"><a href="#cb26-315" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-316"><a href="#cb26-316" aria-hidden="true" tabindex="-1"></a><span class="fu">### morph_cva()</span></span>
-<span id="cb26-317"><a href="#cb26-317" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-318"><a href="#cb26-318" aria-hidden="true" tabindex="-1"></a>Canonical Variate Analysis, a group-mean-based alternative/complement to LDA for exploring shape/trait divergence among taxa.</span>
-<span id="cb26-319"><a href="#cb26-319" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-320"><a href="#cb26-320" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
-<span id="cb26-321"><a href="#cb26-321" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-322"><a href="#cb26-322" aria-hidden="true" tabindex="-1"></a><span class="fu">morph_cva</span>(<span class="at">analysis_data =</span> morphmatrix,</span>
-<span id="cb26-323"><a href="#cb26-323" aria-hidden="true" tabindex="-1"></a>          <span class="at">cva_blocks =</span> <span class="st">"all"</span>,</span>
-<span id="cb26-324"><a href="#cb26-324" aria-hidden="true" tabindex="-1"></a>          <span class="at">cva_ellipse =</span> <span class="fl">0.95</span>,</span>
-<span id="cb26-325"><a href="#cb26-325" aria-hidden="true" tabindex="-1"></a>          <span class="at">cva_min_n =</span> <span class="dv">3</span>,</span>
-<span id="cb26-326"><a href="#cb26-326" aria-hidden="true" tabindex="-1"></a>          <span class="at">file_formats =</span> <span class="fu">c</span>(<span class="st">"pdf"</span>, <span class="st">"jpeg"</span>),</span>
-<span id="cb26-327"><a href="#cb26-327" aria-hidden="true" tabindex="-1"></a>          <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb26-328"><a href="#cb26-328" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-329"><a href="#cb26-329" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-330"><a href="#cb26-330" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`cva_ellipse`** — confidence level of the plotted group ellipses.</span>
-<span id="cb26-331"><a href="#cb26-331" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`cva_min_n`** — minimum group size to be included.</span>
+<span id="cb26-303"><a href="#cb26-303" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_lds =</span> <span class="fu">c</span>(<span class="st">"LD1"</span>, <span class="st">"LD2"</span>),</span>
+<span id="cb26-304"><a href="#cb26-304" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_ellipse =</span> <span class="fl">0.95</span>,</span>
+<span id="cb26-305"><a href="#cb26-305" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_min_n =</span> <span class="dv">3</span>,</span>
+<span id="cb26-306"><a href="#cb26-306" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_impute =</span> <span class="st">"mean"</span>,</span>
+<span id="cb26-307"><a href="#cb26-307" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_cv =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb26-308"><a href="#cb26-308" aria-hidden="true" tabindex="-1"></a>          <span class="at">lda_perm =</span> <span class="dv">999</span>,</span>
+<span id="cb26-309"><a href="#cb26-309" aria-hidden="true" tabindex="-1"></a>          <span class="at">save_xlsx =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb26-310"><a href="#cb26-310" aria-hidden="true" tabindex="-1"></a>          <span class="at">file_formats =</span> <span class="st">"jpeg"</span>,</span>
+<span id="cb26-311"><a href="#cb26-311" aria-hidden="true" tabindex="-1"></a>          <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb26-312"><a href="#cb26-312" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-313"><a href="#cb26-313" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-314"><a href="#cb26-314" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`lda_lds`** — which discriminant axes to plot.</span>
+<span id="cb26-315"><a href="#cb26-315" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`lda_impute`** — imputation strategy for missing trait values (e.g. <span class="in">`"mean"`</span>, or <span class="in">`"none"`</span>/<span class="in">`NULL`</span> to drop incomplete cases, depending on the implementation).</span>
+<span id="cb26-316"><a href="#cb26-316" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`lda_cv`** — runs a cross-validation test to assess classification performance.</span>
+<span id="cb26-317"><a href="#cb26-317" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`lda_perm`** — number of permutations to assess the cross-validation significance.</span>
+<span id="cb26-318"><a href="#cb26-318" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-319"><a href="#cb26-319" aria-hidden="true" tabindex="-1"></a><span class="fu">### morph_cva()</span></span>
+<span id="cb26-320"><a href="#cb26-320" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-321"><a href="#cb26-321" aria-hidden="true" tabindex="-1"></a>Canonical Variate Analysis, a group-mean-based alternative/complement to LDA for exploring shape/trait divergence among taxa.</span>
+<span id="cb26-322"><a href="#cb26-322" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-323"><a href="#cb26-323" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
+<span id="cb26-324"><a href="#cb26-324" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-325"><a href="#cb26-325" aria-hidden="true" tabindex="-1"></a><span class="fu">morph_cva</span>(<span class="at">analysis_data =</span> morphmatrix,</span>
+<span id="cb26-326"><a href="#cb26-326" aria-hidden="true" tabindex="-1"></a>          <span class="at">cva_blocks =</span> <span class="st">"all"</span>,</span>
+<span id="cb26-327"><a href="#cb26-327" aria-hidden="true" tabindex="-1"></a>          <span class="at">cva_ellipse =</span> <span class="fl">0.95</span>,</span>
+<span id="cb26-328"><a href="#cb26-328" aria-hidden="true" tabindex="-1"></a>          <span class="at">cva_min_n =</span> <span class="dv">3</span>,</span>
+<span id="cb26-329"><a href="#cb26-329" aria-hidden="true" tabindex="-1"></a>          <span class="at">file_formats =</span> <span class="fu">c</span>(<span class="st">"pdf"</span>, <span class="st">"jpeg"</span>),</span>
+<span id="cb26-330"><a href="#cb26-330" aria-hidden="true" tabindex="-1"></a>          <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb26-331"><a href="#cb26-331" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb26-332"><a href="#cb26-332" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-333"><a href="#cb26-333" aria-hidden="true" tabindex="-1"></a><span class="fu">### morph_dapc()</span></span>
-<span id="cb26-334"><a href="#cb26-334" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-335"><a href="#cb26-335" aria-hidden="true" tabindex="-1"></a>Discriminant Analysis of Principal Components — combines a PCA dimensionality-reduction step with LDA, useful when traits are highly correlated or numerous relative to sample size.</span>
-<span id="cb26-336"><a href="#cb26-336" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-337"><a href="#cb26-337" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
-<span id="cb26-338"><a href="#cb26-338" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-339"><a href="#cb26-339" aria-hidden="true" tabindex="-1"></a><span class="fu">morph_dapc</span>(<span class="at">analysis_data =</span> morphmatrix,</span>
-<span id="cb26-340"><a href="#cb26-340" aria-hidden="true" tabindex="-1"></a>           <span class="at">dapc_blocks =</span> <span class="st">"all"</span>,</span>
-<span id="cb26-341"><a href="#cb26-341" aria-hidden="true" tabindex="-1"></a>           <span class="at">dapc_min_n =</span> <span class="dv">3</span>,</span>
-<span id="cb26-342"><a href="#cb26-342" aria-hidden="true" tabindex="-1"></a>           <span class="at">dapc_ellipse =</span> <span class="fl">0.95</span>,</span>
-<span id="cb26-343"><a href="#cb26-343" aria-hidden="true" tabindex="-1"></a>           <span class="at">file_formats =</span> <span class="st">"jpeg"</span>,</span>
-<span id="cb26-344"><a href="#cb26-344" aria-hidden="true" tabindex="-1"></a>           <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb26-345"><a href="#cb26-345" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-346"><a href="#cb26-346" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-347"><a href="#cb26-347" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`dapc_min_n`** — minimum group size to be included.</span>
-<span id="cb26-348"><a href="#cb26-348" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-349"><a href="#cb26-349" aria-hidden="true" tabindex="-1"></a><span class="fu">## Environmental &amp; niche analysis</span></span>
-<span id="cb26-350"><a href="#cb26-350" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-351"><a href="#cb26-351" aria-hidden="true" tabindex="-1"></a><span class="fu">### geo_matrix_setting()</span></span>
-<span id="cb26-352"><a href="#cb26-352" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-353"><a href="#cb26-353" aria-hidden="true" tabindex="-1"></a>Builds the ecogeographic counterpart of <span class="in">`morph_matrix_setting()`</span>: pulls WorldClim bioclimatic variables for each occurrence record (always) and, optionally, SoilGrids edaphic variables, returning a matrix analogous in structure to the morphometric one.</span>
-<span id="cb26-354"><a href="#cb26-354" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-355"><a href="#cb26-355" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
-<span id="cb26-356"><a href="#cb26-356" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-357"><a href="#cb26-357" aria-hidden="true" tabindex="-1"></a>geomatrix <span class="ot">&lt;-</span> <span class="fu">geo_matrix_setting</span>(<span class="at">xlsx_path =</span> <span class="st">"output_data/all_data.xlsx"</span>,</span>
-<span id="cb26-358"><a href="#cb26-358" aria-hidden="true" tabindex="-1"></a>                                <span class="at">sheet =</span> <span class="dv">1</span>,</span>
-<span id="cb26-359"><a href="#cb26-359" aria-hidden="true" tabindex="-1"></a>                                <span class="at">taxon_col =</span> <span class="st">"taxon"</span>,</span>
-<span id="cb26-360"><a href="#cb26-360" aria-hidden="true" tabindex="-1"></a>                                <span class="at">species_selected =</span> <span class="cn">NULL</span>,</span>
-<span id="cb26-361"><a href="#cb26-361" aria-hidden="true" tabindex="-1"></a>                                <span class="at">wc_res =</span> <span class="fl">2.5</span>,</span>
-<span id="cb26-362"><a href="#cb26-362" aria-hidden="true" tabindex="-1"></a>                                <span class="at">edaphic =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb26-363"><a href="#cb26-363" aria-hidden="true" tabindex="-1"></a>                                <span class="at">edaphic_vars =</span> <span class="fu">c</span>(<span class="st">"clay"</span>, <span class="st">"sand"</span>, <span class="st">"silt"</span>, <span class="st">"soc"</span>,</span>
-<span id="cb26-364"><a href="#cb26-364" aria-hidden="true" tabindex="-1"></a>                                                 <span class="st">"phh2o"</span>, <span class="st">"cec"</span>, <span class="st">"nitrogen"</span>,</span>
-<span id="cb26-365"><a href="#cb26-365" aria-hidden="true" tabindex="-1"></a>                                                 <span class="st">"bdod"</span>, <span class="st">"cfvo"</span>, <span class="st">"ocd"</span>, <span class="st">"ocs"</span>),</span>
-<span id="cb26-366"><a href="#cb26-366" aria-hidden="true" tabindex="-1"></a>                                <span class="at">edaphic_depth =</span> <span class="dv">5</span>,</span>
-<span id="cb26-367"><a href="#cb26-367" aria-hidden="true" tabindex="-1"></a>                                <span class="at">data_path =</span> <span class="st">"variables_data/"</span>,</span>
-<span id="cb26-368"><a href="#cb26-368" aria-hidden="true" tabindex="-1"></a>                                <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb26-369"><a href="#cb26-369" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-370"><a href="#cb26-370" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-371"><a href="#cb26-371" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`sheet`** — sheet of <span class="in">`xlsx_path`</span> to read, when the file has more than one.</span>
-<span id="cb26-372"><a href="#cb26-372" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`wc_res`** — WorldClim spatial resolution, in arc-minutes (e.g. <span class="in">`2.5`</span>).</span>
-<span id="cb26-373"><a href="#cb26-373" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`edaphic`** — whether to also fetch SoilGrids edaphic variables; when <span class="in">`FALSE`</span>, only climate variables are used.</span>
-<span id="cb26-374"><a href="#cb26-374" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`edaphic_vars`** — which SoilGrids variables to fetch (clay/sand/silt fractions, organic carbon, pH, CEC, nitrogen, bulk density, coarse fragments, organic carbon density/stock).</span>
-<span id="cb26-375"><a href="#cb26-375" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`edaphic_depth`** — soil depth (cm) at which the edaphic variables are sampled.</span>
-<span id="cb26-376"><a href="#cb26-376" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`data_path`** — folder where the downloaded/cached raster layers are stored.</span>
-<span id="cb26-377"><a href="#cb26-377" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-378"><a href="#cb26-378" aria-hidden="true" tabindex="-1"></a><span class="fu">### geo_bioclim_exploratory()</span></span>
-<span id="cb26-379"><a href="#cb26-379" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-380"><a href="#cb26-380" aria-hidden="true" tabindex="-1"></a>Ranks the 19 bioclimatic variables by variance and pairwise correlation, and summarizes them with a PCA, exporting the ranking to Excel.</span>
-<span id="cb26-381"><a href="#cb26-381" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-382"><a href="#cb26-382" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
-<span id="cb26-383"><a href="#cb26-383" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-384"><a href="#cb26-384" aria-hidden="true" tabindex="-1"></a><span class="fu">geo_bioclim_exploratory</span>(<span class="at">geodata =</span> geomatrix,</span>
-<span id="cb26-385"><a href="#cb26-385" aria-hidden="true" tabindex="-1"></a>                        <span class="at">bio_x =</span> <span class="dv">15</span>,</span>
-<span id="cb26-386"><a href="#cb26-386" aria-hidden="true" tabindex="-1"></a>                        <span class="at">bio_y =</span> <span class="dv">12</span>,</span>
-<span id="cb26-387"><a href="#cb26-387" aria-hidden="true" tabindex="-1"></a>                        <span class="at">cor_threshold =</span> <span class="fl">0.8</span>,</span>
-<span id="cb26-388"><a href="#cb26-388" aria-hidden="true" tabindex="-1"></a>                        <span class="at">file_formats =</span> <span class="st">"jpg"</span>,</span>
-<span id="cb26-389"><a href="#cb26-389" aria-hidden="true" tabindex="-1"></a>                        <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb26-390"><a href="#cb26-390" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-391"><a href="#cb26-391" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-392"><a href="#cb26-392" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`bio_x`, `bio_y`** — which two bioclimatic variables (by BIO code number) to use for the pairwise scatter/dispersion plot.</span>
-<span id="cb26-393"><a href="#cb26-393" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`cor_threshold`** — correlation cutoff above which a variable pair is flagged as redundant.</span>
+<span id="cb26-333"><a href="#cb26-333" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`cva_ellipse`** — confidence level of the plotted group ellipses.</span>
+<span id="cb26-334"><a href="#cb26-334" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`cva_min_n`** — minimum group size to be included.</span>
+<span id="cb26-335"><a href="#cb26-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-336"><a href="#cb26-336" aria-hidden="true" tabindex="-1"></a><span class="fu">### morph_dapc()</span></span>
+<span id="cb26-337"><a href="#cb26-337" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-338"><a href="#cb26-338" aria-hidden="true" tabindex="-1"></a>Discriminant Analysis of Principal Components — combines a PCA dimensionality-reduction step with LDA, useful when traits are highly correlated or numerous relative to sample size.</span>
+<span id="cb26-339"><a href="#cb26-339" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-340"><a href="#cb26-340" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
+<span id="cb26-341"><a href="#cb26-341" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-342"><a href="#cb26-342" aria-hidden="true" tabindex="-1"></a><span class="fu">morph_dapc</span>(<span class="at">analysis_data =</span> morphmatrix,</span>
+<span id="cb26-343"><a href="#cb26-343" aria-hidden="true" tabindex="-1"></a>           <span class="at">dapc_blocks =</span> <span class="st">"all"</span>,</span>
+<span id="cb26-344"><a href="#cb26-344" aria-hidden="true" tabindex="-1"></a>           <span class="at">dapc_min_n =</span> <span class="dv">3</span>,</span>
+<span id="cb26-345"><a href="#cb26-345" aria-hidden="true" tabindex="-1"></a>           <span class="at">dapc_ellipse =</span> <span class="fl">0.95</span>,</span>
+<span id="cb26-346"><a href="#cb26-346" aria-hidden="true" tabindex="-1"></a>           <span class="at">file_formats =</span> <span class="st">"jpeg"</span>,</span>
+<span id="cb26-347"><a href="#cb26-347" aria-hidden="true" tabindex="-1"></a>           <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb26-348"><a href="#cb26-348" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-349"><a href="#cb26-349" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-350"><a href="#cb26-350" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`dapc_min_n`** — minimum group size to be included.</span>
+<span id="cb26-351"><a href="#cb26-351" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-352"><a href="#cb26-352" aria-hidden="true" tabindex="-1"></a><span class="fu">## Environmental &amp; niche analysis</span></span>
+<span id="cb26-353"><a href="#cb26-353" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-354"><a href="#cb26-354" aria-hidden="true" tabindex="-1"></a><span class="fu">### geo_matrix_setting()</span></span>
+<span id="cb26-355"><a href="#cb26-355" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-356"><a href="#cb26-356" aria-hidden="true" tabindex="-1"></a>Builds the ecogeographic counterpart of <span class="in">`morph_matrix_setting()`</span>: pulls WorldClim bioclimatic variables for each occurrence record (always) and, optionally, SoilGrids edaphic variables, returning a matrix analogous in structure to the morphometric one.</span>
+<span id="cb26-357"><a href="#cb26-357" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-358"><a href="#cb26-358" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
+<span id="cb26-359"><a href="#cb26-359" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-360"><a href="#cb26-360" aria-hidden="true" tabindex="-1"></a>geomatrix <span class="ot">&lt;-</span> <span class="fu">geo_matrix_setting</span>(<span class="at">xlsx_path =</span> <span class="st">"output_data/all_data.xlsx"</span>,</span>
+<span id="cb26-361"><a href="#cb26-361" aria-hidden="true" tabindex="-1"></a>                                <span class="at">sheet =</span> <span class="dv">1</span>,</span>
+<span id="cb26-362"><a href="#cb26-362" aria-hidden="true" tabindex="-1"></a>                                <span class="at">taxon_col =</span> <span class="st">"taxon"</span>,</span>
+<span id="cb26-363"><a href="#cb26-363" aria-hidden="true" tabindex="-1"></a>                                <span class="at">species_selected =</span> <span class="cn">NULL</span>,</span>
+<span id="cb26-364"><a href="#cb26-364" aria-hidden="true" tabindex="-1"></a>                                <span class="at">wc_res =</span> <span class="fl">2.5</span>,</span>
+<span id="cb26-365"><a href="#cb26-365" aria-hidden="true" tabindex="-1"></a>                                <span class="at">edaphic =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb26-366"><a href="#cb26-366" aria-hidden="true" tabindex="-1"></a>                                <span class="at">edaphic_vars =</span> <span class="fu">c</span>(<span class="st">"clay"</span>, <span class="st">"sand"</span>, <span class="st">"silt"</span>, <span class="st">"soc"</span>,</span>
+<span id="cb26-367"><a href="#cb26-367" aria-hidden="true" tabindex="-1"></a>                                                 <span class="st">"phh2o"</span>, <span class="st">"cec"</span>, <span class="st">"nitrogen"</span>,</span>
+<span id="cb26-368"><a href="#cb26-368" aria-hidden="true" tabindex="-1"></a>                                                 <span class="st">"bdod"</span>, <span class="st">"cfvo"</span>, <span class="st">"ocd"</span>, <span class="st">"ocs"</span>),</span>
+<span id="cb26-369"><a href="#cb26-369" aria-hidden="true" tabindex="-1"></a>                                <span class="at">edaphic_depth =</span> <span class="dv">5</span>,</span>
+<span id="cb26-370"><a href="#cb26-370" aria-hidden="true" tabindex="-1"></a>                                <span class="at">data_path =</span> <span class="st">"variables_data/"</span>,</span>
+<span id="cb26-371"><a href="#cb26-371" aria-hidden="true" tabindex="-1"></a>                                <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb26-372"><a href="#cb26-372" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-373"><a href="#cb26-373" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-374"><a href="#cb26-374" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`sheet`** — sheet of <span class="in">`xlsx_path`</span> to read, when the file has more than one.</span>
+<span id="cb26-375"><a href="#cb26-375" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`wc_res`** — WorldClim spatial resolution, in arc-minutes (e.g. <span class="in">`2.5`</span>).</span>
+<span id="cb26-376"><a href="#cb26-376" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`edaphic`** — whether to also fetch SoilGrids edaphic variables; when <span class="in">`FALSE`</span>, only climate variables are used.</span>
+<span id="cb26-377"><a href="#cb26-377" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`edaphic_vars`** — which SoilGrids variables to fetch (clay/sand/silt fractions, organic carbon, pH, CEC, nitrogen, bulk density, coarse fragments, organic carbon density/stock).</span>
+<span id="cb26-378"><a href="#cb26-378" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`edaphic_depth`** — soil depth (cm) at which the edaphic variables are sampled.</span>
+<span id="cb26-379"><a href="#cb26-379" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`data_path`** — folder where the downloaded/cached raster layers are stored.</span>
+<span id="cb26-380"><a href="#cb26-380" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-381"><a href="#cb26-381" aria-hidden="true" tabindex="-1"></a><span class="fu">### geo_bioclim_exploratory()</span></span>
+<span id="cb26-382"><a href="#cb26-382" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-383"><a href="#cb26-383" aria-hidden="true" tabindex="-1"></a>Ranks the 19 bioclimatic variables by variance and pairwise correlation, and summarizes them with a PCA, exporting the ranking to Excel.</span>
+<span id="cb26-384"><a href="#cb26-384" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-385"><a href="#cb26-385" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
+<span id="cb26-386"><a href="#cb26-386" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-387"><a href="#cb26-387" aria-hidden="true" tabindex="-1"></a><span class="fu">geo_bioclim_exploratory</span>(<span class="at">geodata =</span> geomatrix,</span>
+<span id="cb26-388"><a href="#cb26-388" aria-hidden="true" tabindex="-1"></a>                        <span class="at">bio_x =</span> <span class="dv">15</span>,</span>
+<span id="cb26-389"><a href="#cb26-389" aria-hidden="true" tabindex="-1"></a>                        <span class="at">bio_y =</span> <span class="dv">12</span>,</span>
+<span id="cb26-390"><a href="#cb26-390" aria-hidden="true" tabindex="-1"></a>                        <span class="at">cor_threshold =</span> <span class="fl">0.8</span>,</span>
+<span id="cb26-391"><a href="#cb26-391" aria-hidden="true" tabindex="-1"></a>                        <span class="at">file_formats =</span> <span class="st">"jpg"</span>,</span>
+<span id="cb26-392"><a href="#cb26-392" aria-hidden="true" tabindex="-1"></a>                        <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb26-393"><a href="#cb26-393" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb26-394"><a href="#cb26-394" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-395"><a href="#cb26-395" aria-hidden="true" tabindex="-1"></a><span class="fu">### geo_bioclim_maps()</span></span>
-<span id="cb26-396"><a href="#cb26-396" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-397"><a href="#cb26-397" aria-hidden="true" tabindex="-1"></a>Maps a chosen bioclimatic layer across the study area, together with occurrence points, with optional country/state borders and rivers.</span>
-<span id="cb26-398"><a href="#cb26-398" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-399"><a href="#cb26-399" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
-<span id="cb26-400"><a href="#cb26-400" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-401"><a href="#cb26-401" aria-hidden="true" tabindex="-1"></a><span class="fu">geo_bioclim_maps</span>(<span class="at">geodata =</span> geomatrix,</span>
-<span id="cb26-402"><a href="#cb26-402" aria-hidden="true" tabindex="-1"></a>                 <span class="at">bio_map_layer =</span> <span class="dv">12</span>,</span>
-<span id="cb26-403"><a href="#cb26-403" aria-hidden="true" tabindex="-1"></a>                 <span class="at">bio_x =</span> <span class="dv">1</span>,</span>
-<span id="cb26-404"><a href="#cb26-404" aria-hidden="true" tabindex="-1"></a>                 <span class="at">bio_y =</span> <span class="dv">12</span>,</span>
-<span id="cb26-405"><a href="#cb26-405" aria-hidden="true" tabindex="-1"></a>                 <span class="at">show_country_states =</span> <span class="cn">NULL</span>,</span>
-<span id="cb26-406"><a href="#cb26-406" aria-hidden="true" tabindex="-1"></a>                 <span class="at">show_rivers =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb26-407"><a href="#cb26-407" aria-hidden="true" tabindex="-1"></a>                 <span class="at">river_scale =</span> <span class="dv">10</span>,</span>
-<span id="cb26-408"><a href="#cb26-408" aria-hidden="true" tabindex="-1"></a>                 <span class="at">inset =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb26-409"><a href="#cb26-409" aria-hidden="true" tabindex="-1"></a>                 <span class="at">pt_shapes =</span> <span class="cn">NULL</span>,</span>
-<span id="cb26-410"><a href="#cb26-410" aria-hidden="true" tabindex="-1"></a>                 <span class="at">save =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb26-411"><a href="#cb26-411" aria-hidden="true" tabindex="-1"></a>                 <span class="at">file_formats =</span> <span class="st">"jpg"</span>,</span>
-<span id="cb26-412"><a href="#cb26-412" aria-hidden="true" tabindex="-1"></a>                 <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb26-413"><a href="#cb26-413" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-414"><a href="#cb26-414" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-415"><a href="#cb26-415" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`bio_map_layer`** — bioclimatic variable plotted as the background raster.</span>
-<span id="cb26-416"><a href="#cb26-416" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`show_country_states`** — optional vector of country/state names to outline.</span>
-<span id="cb26-417"><a href="#cb26-417" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`inset`** — whether to add a locator inset map.</span>
-<span id="cb26-418"><a href="#cb26-418" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`pt_shapes`** — optional per-taxon point shapes for the occurrence markers.</span>
-<span id="cb26-419"><a href="#cb26-419" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-420"><a href="#cb26-420" aria-hidden="true" tabindex="-1"></a><span class="fu">### geo_morph_mantel()</span></span>
-<span id="cb26-421"><a href="#cb26-421" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-422"><a href="#cb26-422" aria-hidden="true" tabindex="-1"></a>Mantel test comparing geographic distance to morphological (trait) distance, to check for isolation-by-distance-like patterns.</span>
-<span id="cb26-423"><a href="#cb26-423" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-424"><a href="#cb26-424" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
-<span id="cb26-425"><a href="#cb26-425" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-426"><a href="#cb26-426" aria-hidden="true" tabindex="-1"></a><span class="fu">geo_morph_mantel</span>(<span class="at">geodata =</span> geomatrix,</span>
-<span id="cb26-427"><a href="#cb26-427" aria-hidden="true" tabindex="-1"></a>                 <span class="at">analysis_data =</span> morphmatrix,</span>
-<span id="cb26-428"><a href="#cb26-428" aria-hidden="true" tabindex="-1"></a>                 <span class="at">cor_method =</span> <span class="st">"pearson"</span>,</span>
-<span id="cb26-429"><a href="#cb26-429" aria-hidden="true" tabindex="-1"></a>                 <span class="at">permutations =</span> <span class="dv">999</span>,</span>
-<span id="cb26-430"><a href="#cb26-430" aria-hidden="true" tabindex="-1"></a>                 <span class="at">dist_method =</span> <span class="st">"gower"</span>,</span>
-<span id="cb26-431"><a href="#cb26-431" aria-hidden="true" tabindex="-1"></a>                 <span class="at">geo_dist_method =</span> <span class="st">"euclidean"</span>,</span>
-<span id="cb26-432"><a href="#cb26-432" aria-hidden="true" tabindex="-1"></a>                 <span class="at">file_formats =</span> <span class="st">"jpg"</span>,</span>
-<span id="cb26-433"><a href="#cb26-433" aria-hidden="true" tabindex="-1"></a>                 <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb26-434"><a href="#cb26-434" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-435"><a href="#cb26-435" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-436"><a href="#cb26-436" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`dist_method`** — dissimilarity metric for the morphological distance matrix.</span>
-<span id="cb26-437"><a href="#cb26-437" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`geo_dist_method`** — distance metric for geographic coordinates.</span>
+<span id="cb26-395"><a href="#cb26-395" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`bio_x`, `bio_y`** — which two bioclimatic variables (by BIO code number) to use for the pairwise scatter/dispersion plot.</span>
+<span id="cb26-396"><a href="#cb26-396" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`cor_threshold`** — correlation cutoff above which a variable pair is flagged as redundant.</span>
+<span id="cb26-397"><a href="#cb26-397" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-398"><a href="#cb26-398" aria-hidden="true" tabindex="-1"></a><span class="fu">### geo_bioclim_maps()</span></span>
+<span id="cb26-399"><a href="#cb26-399" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-400"><a href="#cb26-400" aria-hidden="true" tabindex="-1"></a>Maps a chosen bioclimatic layer across the study area, together with occurrence points, with optional country/state borders and rivers.</span>
+<span id="cb26-401"><a href="#cb26-401" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-402"><a href="#cb26-402" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
+<span id="cb26-403"><a href="#cb26-403" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-404"><a href="#cb26-404" aria-hidden="true" tabindex="-1"></a><span class="fu">geo_bioclim_maps</span>(<span class="at">geodata =</span> geomatrix,</span>
+<span id="cb26-405"><a href="#cb26-405" aria-hidden="true" tabindex="-1"></a>                 <span class="at">bio_map_layer =</span> <span class="dv">12</span>,</span>
+<span id="cb26-406"><a href="#cb26-406" aria-hidden="true" tabindex="-1"></a>                 <span class="at">bio_x =</span> <span class="dv">1</span>,</span>
+<span id="cb26-407"><a href="#cb26-407" aria-hidden="true" tabindex="-1"></a>                 <span class="at">bio_y =</span> <span class="dv">12</span>,</span>
+<span id="cb26-408"><a href="#cb26-408" aria-hidden="true" tabindex="-1"></a>                 <span class="at">show_country_states =</span> <span class="cn">NULL</span>,</span>
+<span id="cb26-409"><a href="#cb26-409" aria-hidden="true" tabindex="-1"></a>                 <span class="at">show_rivers =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb26-410"><a href="#cb26-410" aria-hidden="true" tabindex="-1"></a>                 <span class="at">river_scale =</span> <span class="dv">10</span>,</span>
+<span id="cb26-411"><a href="#cb26-411" aria-hidden="true" tabindex="-1"></a>                 <span class="at">inset =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb26-412"><a href="#cb26-412" aria-hidden="true" tabindex="-1"></a>                 <span class="at">pt_shapes =</span> <span class="cn">NULL</span>,</span>
+<span id="cb26-413"><a href="#cb26-413" aria-hidden="true" tabindex="-1"></a>                 <span class="at">save =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb26-414"><a href="#cb26-414" aria-hidden="true" tabindex="-1"></a>                 <span class="at">file_formats =</span> <span class="st">"jpg"</span>,</span>
+<span id="cb26-415"><a href="#cb26-415" aria-hidden="true" tabindex="-1"></a>                 <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb26-416"><a href="#cb26-416" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-417"><a href="#cb26-417" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-418"><a href="#cb26-418" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`bio_map_layer`** — bioclimatic variable plotted as the background raster.</span>
+<span id="cb26-419"><a href="#cb26-419" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`show_country_states`** — optional vector of country/state names to outline.</span>
+<span id="cb26-420"><a href="#cb26-420" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`inset`** — whether to add a locator inset map.</span>
+<span id="cb26-421"><a href="#cb26-421" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`pt_shapes`** — optional per-taxon point shapes for the occurrence markers.</span>
+<span id="cb26-422"><a href="#cb26-422" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-423"><a href="#cb26-423" aria-hidden="true" tabindex="-1"></a><span class="fu">### geo_morph_mantel()</span></span>
+<span id="cb26-424"><a href="#cb26-424" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-425"><a href="#cb26-425" aria-hidden="true" tabindex="-1"></a>Mantel test comparing geographic distance to morphological (trait) distance, to check for isolation-by-distance-like patterns.</span>
+<span id="cb26-426"><a href="#cb26-426" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-427"><a href="#cb26-427" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
+<span id="cb26-428"><a href="#cb26-428" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-429"><a href="#cb26-429" aria-hidden="true" tabindex="-1"></a><span class="fu">geo_morph_mantel</span>(<span class="at">geodata =</span> geomatrix,</span>
+<span id="cb26-430"><a href="#cb26-430" aria-hidden="true" tabindex="-1"></a>                 <span class="at">analysis_data =</span> morphmatrix,</span>
+<span id="cb26-431"><a href="#cb26-431" aria-hidden="true" tabindex="-1"></a>                 <span class="at">cor_method =</span> <span class="st">"pearson"</span>,</span>
+<span id="cb26-432"><a href="#cb26-432" aria-hidden="true" tabindex="-1"></a>                 <span class="at">permutations =</span> <span class="dv">999</span>,</span>
+<span id="cb26-433"><a href="#cb26-433" aria-hidden="true" tabindex="-1"></a>                 <span class="at">dist_method =</span> <span class="st">"gower"</span>,</span>
+<span id="cb26-434"><a href="#cb26-434" aria-hidden="true" tabindex="-1"></a>                 <span class="at">geo_dist_method =</span> <span class="st">"euclidean"</span>,</span>
+<span id="cb26-435"><a href="#cb26-435" aria-hidden="true" tabindex="-1"></a>                 <span class="at">file_formats =</span> <span class="st">"jpg"</span>,</span>
+<span id="cb26-436"><a href="#cb26-436" aria-hidden="true" tabindex="-1"></a>                 <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb26-437"><a href="#cb26-437" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb26-438"><a href="#cb26-438" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-439"><a href="#cb26-439" aria-hidden="true" tabindex="-1"></a><span class="fu">### morph_autocorrelation()</span></span>
-<span id="cb26-440"><a href="#cb26-440" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-441"><a href="#cb26-441" aria-hidden="true" tabindex="-1"></a>Tests each trait for lag-1 spatial autocorrelation along an ordering of the specimens (by latitude, longitude, or original row order), producing per-block plots and a summary table.</span>
-<span id="cb26-442"><a href="#cb26-442" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-443"><a href="#cb26-443" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
-<span id="cb26-444"><a href="#cb26-444" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-445"><a href="#cb26-445" aria-hidden="true" tabindex="-1"></a><span class="fu">morph_autocorrelation</span>(<span class="at">analysis_data =</span> morphmatrix,</span>
-<span id="cb26-446"><a href="#cb26-446" aria-hidden="true" tabindex="-1"></a>                      <span class="at">geodata =</span> geomatrix,</span>
-<span id="cb26-447"><a href="#cb26-447" aria-hidden="true" tabindex="-1"></a>                      <span class="at">blocks =</span> <span class="st">"all"</span>,</span>
-<span id="cb26-448"><a href="#cb26-448" aria-hidden="true" tabindex="-1"></a>                      <span class="at">cor_method =</span> <span class="st">"pearson"</span>,</span>
-<span id="cb26-449"><a href="#cb26-449" aria-hidden="true" tabindex="-1"></a>                      <span class="at">order_by =</span> <span class="st">"latitude"</span>,</span>
-<span id="cb26-450"><a href="#cb26-450" aria-hidden="true" tabindex="-1"></a>                      <span class="at">file_formats =</span> <span class="st">"jpg"</span>,</span>
-<span id="cb26-451"><a href="#cb26-451" aria-hidden="true" tabindex="-1"></a>                      <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb26-452"><a href="#cb26-452" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-453"><a href="#cb26-453" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-454"><a href="#cb26-454" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`order_by`** — how specimens are ordered before computing the lag-1 autocorrelation: <span class="in">`"latitude"`</span>, <span class="in">`"longitude"`</span>, or <span class="in">`"none"`</span> (keeps original row order).</span>
-<span id="cb26-455"><a href="#cb26-455" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-456"><a href="#cb26-456" aria-hidden="true" tabindex="-1"></a><span class="fu">### geo_morph_rda()</span></span>
-<span id="cb26-457"><a href="#cb26-457" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-458"><a href="#cb26-458" aria-hidden="true" tabindex="-1"></a>Redundancy Analysis constraining morphological traits by bioclimatic variables, run per trait block, after dropping redundant environmental variables above a correlation threshold.</span>
-<span id="cb26-459"><a href="#cb26-459" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-460"><a href="#cb26-460" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
-<span id="cb26-461"><a href="#cb26-461" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-462"><a href="#cb26-462" aria-hidden="true" tabindex="-1"></a><span class="fu">geo_morph_rda</span>(<span class="at">analysis_data =</span> morphmatrix,</span>
-<span id="cb26-463"><a href="#cb26-463" aria-hidden="true" tabindex="-1"></a>              <span class="at">geodata =</span> geomatrix,</span>
-<span id="cb26-464"><a href="#cb26-464" aria-hidden="true" tabindex="-1"></a>              <span class="at">blocks =</span> <span class="st">"all"</span>,</span>
-<span id="cb26-465"><a href="#cb26-465" aria-hidden="true" tabindex="-1"></a>              <span class="at">env_vars =</span> <span class="cn">NULL</span>,</span>
-<span id="cb26-466"><a href="#cb26-466" aria-hidden="true" tabindex="-1"></a>              <span class="at">permutations =</span> <span class="dv">999</span>,</span>
-<span id="cb26-467"><a href="#cb26-467" aria-hidden="true" tabindex="-1"></a>              <span class="at">scale_data =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb26-468"><a href="#cb26-468" aria-hidden="true" tabindex="-1"></a>              <span class="at">env_cor_threshold =</span> <span class="fl">0.95</span>,</span>
-<span id="cb26-469"><a href="#cb26-469" aria-hidden="true" tabindex="-1"></a>              <span class="at">file_formats =</span> <span class="st">"jpg"</span>,</span>
-<span id="cb26-470"><a href="#cb26-470" aria-hidden="true" tabindex="-1"></a>              <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb26-471"><a href="#cb26-471" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-472"><a href="#cb26-472" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-473"><a href="#cb26-473" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`env_vars`** — environmental variables to use as constraints; <span class="in">`NULL`</span> auto-selects all <span class="in">`bio*`</span> columns.</span>
-<span id="cb26-474"><a href="#cb26-474" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`scale_data`** — whether to standardize morphological and environmental data before fitting.</span>
-<span id="cb26-475"><a href="#cb26-475" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`env_cor_threshold`** — correlation cutoff above which redundant environmental variables are dropped before the analysis.</span>
-<span id="cb26-476"><a href="#cb26-476" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-477"><a href="#cb26-477" aria-hidden="true" tabindex="-1"></a><span class="fu">### geo_enm()</span></span>
-<span id="cb26-478"><a href="#cb26-478" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-479"><a href="#cb26-479" aria-hidden="true" tabindex="-1"></a>Ecological Niche Modelling: fits a presence/background model per taxon (with a spatial buffer, cross-validation folds, and permutation-based variable importance), optionally mapped with country/state borders.</span>
-<span id="cb26-480"><a href="#cb26-480" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-481"><a href="#cb26-481" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
-<span id="cb26-482"><a href="#cb26-482" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-483"><a href="#cb26-483" aria-hidden="true" tabindex="-1"></a><span class="fu">geo_enm</span>(<span class="at">geodata =</span> geomatrix,</span>
-<span id="cb26-484"><a href="#cb26-484" aria-hidden="true" tabindex="-1"></a>        <span class="at">buffer_km =</span> <span class="dv">100</span>,</span>
-<span id="cb26-485"><a href="#cb26-485" aria-hidden="true" tabindex="-1"></a>        <span class="at">pa_ratio =</span> <span class="dv">2</span>,</span>
-<span id="cb26-486"><a href="#cb26-486" aria-hidden="true" tabindex="-1"></a>        <span class="at">folds =</span> <span class="dv">5</span>,</span>
-<span id="cb26-487"><a href="#cb26-487" aria-hidden="true" tabindex="-1"></a>        <span class="at">min_occ =</span> <span class="dv">3</span>,</span>
-<span id="cb26-488"><a href="#cb26-488" aria-hidden="true" tabindex="-1"></a>        <span class="at">importance_perm =</span> <span class="dv">10</span>,</span>
-<span id="cb26-489"><a href="#cb26-489" aria-hidden="true" tabindex="-1"></a>        <span class="at">seed =</span> <span class="dv">123</span>,</span>
-<span id="cb26-490"><a href="#cb26-490" aria-hidden="true" tabindex="-1"></a>        <span class="at">show_country_states =</span> <span class="cn">NULL</span>,</span>
-<span id="cb26-491"><a href="#cb26-491" aria-hidden="true" tabindex="-1"></a>        <span class="at">inset =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb26-492"><a href="#cb26-492" aria-hidden="true" tabindex="-1"></a>        <span class="at">save =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb26-493"><a href="#cb26-493" aria-hidden="true" tabindex="-1"></a>        <span class="at">file_formats =</span> <span class="st">"jpg"</span>,</span>
-<span id="cb26-494"><a href="#cb26-494" aria-hidden="true" tabindex="-1"></a>        <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb26-495"><a href="#cb26-495" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-496"><a href="#cb26-496" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-497"><a href="#cb26-497" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`buffer_km`** — radius (km) around occurrences used to define the background/pseudo-absence area.</span>
-<span id="cb26-498"><a href="#cb26-498" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`pa_ratio`** — ratio of background/pseudo-absence points to presence points.</span>
-<span id="cb26-499"><a href="#cb26-499" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`folds`** — number of cross-validation folds.</span>
-<span id="cb26-500"><a href="#cb26-500" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`min_occ`** — minimum number of occurrences required to model a taxon.</span>
-<span id="cb26-501"><a href="#cb26-501" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`importance_perm`** — number of permutations used to estimate variable importance.</span>
-<span id="cb26-502"><a href="#cb26-502" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-503"><a href="#cb26-503" aria-hidden="true" tabindex="-1"></a><span class="fu">### geo_niche_overlap()</span></span>
-<span id="cb26-504"><a href="#cb26-504" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-505"><a href="#cb26-505" aria-hidden="true" tabindex="-1"></a>Quantifies niche overlap between taxa in environmental space (e.g. Schoener's D-type metrics), with a similarity/equivalence test based on randomization.</span>
-<span id="cb26-506"><a href="#cb26-506" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-507"><a href="#cb26-507" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
-<span id="cb26-508"><a href="#cb26-508" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-509"><a href="#cb26-509" aria-hidden="true" tabindex="-1"></a><span class="fu">geo_niche_overlap</span>(<span class="at">geodata =</span> geomatrix,</span>
-<span id="cb26-510"><a href="#cb26-510" aria-hidden="true" tabindex="-1"></a>                  <span class="at">var_threshold =</span> <span class="fl">0.95</span>,</span>
-<span id="cb26-511"><a href="#cb26-511" aria-hidden="true" tabindex="-1"></a>                  <span class="at">cor_cutoff =</span> <span class="fl">0.8</span>,</span>
-<span id="cb26-512"><a href="#cb26-512" aria-hidden="true" tabindex="-1"></a>                  <span class="at">grid_size =</span> <span class="dv">100</span>,</span>
-<span id="cb26-513"><a href="#cb26-513" aria-hidden="true" tabindex="-1"></a>                  <span class="at">iterations =</span> <span class="dv">1000</span>,</span>
-<span id="cb26-514"><a href="#cb26-514" aria-hidden="true" tabindex="-1"></a>                  <span class="at">alpha =</span> <span class="fl">0.05</span>,</span>
-<span id="cb26-515"><a href="#cb26-515" aria-hidden="true" tabindex="-1"></a>                  <span class="at">min_occ =</span> <span class="dv">3</span>,</span>
-<span id="cb26-516"><a href="#cb26-516" aria-hidden="true" tabindex="-1"></a>                  <span class="at">n_cores =</span> <span class="dv">1</span>,</span>
-<span id="cb26-517"><a href="#cb26-517" aria-hidden="true" tabindex="-1"></a>                  <span class="at">seed =</span> <span class="dv">123</span>,</span>
-<span id="cb26-518"><a href="#cb26-518" aria-hidden="true" tabindex="-1"></a>                  <span class="at">save =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb26-519"><a href="#cb26-519" aria-hidden="true" tabindex="-1"></a>                  <span class="at">file_formats =</span> <span class="st">"jpg"</span>,</span>
-<span id="cb26-520"><a href="#cb26-520" aria-hidden="true" tabindex="-1"></a>                  <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb26-521"><a href="#cb26-521" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-522"><a href="#cb26-522" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-523"><a href="#cb26-523" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`var_threshold`** — variance-explained threshold used when reducing environmental variables (e.g. via PCA) before building the niche space.</span>
-<span id="cb26-524"><a href="#cb26-524" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`cor_cutoff`** — correlation cutoff for dropping redundant environmental variables.</span>
-<span id="cb26-525"><a href="#cb26-525" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`grid_size`** — resolution of the environmental-space grid used to estimate niche overlap.</span>
-<span id="cb26-526"><a href="#cb26-526" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`iterations`** — number of randomizations for the overlap significance test.</span>
-<span id="cb26-527"><a href="#cb26-527" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`n_cores`** — number of cores used for parallel computation.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb26-439"><a href="#cb26-439" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`dist_method`** — dissimilarity metric for the morphological distance matrix.</span>
+<span id="cb26-440"><a href="#cb26-440" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`geo_dist_method`** — distance metric for geographic coordinates.</span>
+<span id="cb26-441"><a href="#cb26-441" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-442"><a href="#cb26-442" aria-hidden="true" tabindex="-1"></a><span class="fu">### morph_autocorrelation()</span></span>
+<span id="cb26-443"><a href="#cb26-443" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-444"><a href="#cb26-444" aria-hidden="true" tabindex="-1"></a>Tests each trait for lag-1 spatial autocorrelation along an ordering of the specimens (by latitude, longitude, or original row order), producing per-block plots and a summary table.</span>
+<span id="cb26-445"><a href="#cb26-445" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-446"><a href="#cb26-446" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
+<span id="cb26-447"><a href="#cb26-447" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-448"><a href="#cb26-448" aria-hidden="true" tabindex="-1"></a><span class="fu">morph_autocorrelation</span>(<span class="at">analysis_data =</span> morphmatrix,</span>
+<span id="cb26-449"><a href="#cb26-449" aria-hidden="true" tabindex="-1"></a>                      <span class="at">geodata =</span> geomatrix,</span>
+<span id="cb26-450"><a href="#cb26-450" aria-hidden="true" tabindex="-1"></a>                      <span class="at">blocks =</span> <span class="st">"all"</span>,</span>
+<span id="cb26-451"><a href="#cb26-451" aria-hidden="true" tabindex="-1"></a>                      <span class="at">cor_method =</span> <span class="st">"pearson"</span>,</span>
+<span id="cb26-452"><a href="#cb26-452" aria-hidden="true" tabindex="-1"></a>                      <span class="at">order_by =</span> <span class="st">"latitude"</span>,</span>
+<span id="cb26-453"><a href="#cb26-453" aria-hidden="true" tabindex="-1"></a>                      <span class="at">file_formats =</span> <span class="st">"jpg"</span>,</span>
+<span id="cb26-454"><a href="#cb26-454" aria-hidden="true" tabindex="-1"></a>                      <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb26-455"><a href="#cb26-455" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-456"><a href="#cb26-456" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-457"><a href="#cb26-457" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`order_by`** — how specimens are ordered before computing the lag-1 autocorrelation: <span class="in">`"latitude"`</span>, <span class="in">`"longitude"`</span>, or <span class="in">`"none"`</span> (keeps original row order).</span>
+<span id="cb26-458"><a href="#cb26-458" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-459"><a href="#cb26-459" aria-hidden="true" tabindex="-1"></a><span class="fu">### geo_morph_rda()</span></span>
+<span id="cb26-460"><a href="#cb26-460" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-461"><a href="#cb26-461" aria-hidden="true" tabindex="-1"></a>Redundancy Analysis constraining morphological traits by bioclimatic variables, run per trait block, after dropping redundant environmental variables above a correlation threshold.</span>
+<span id="cb26-462"><a href="#cb26-462" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-463"><a href="#cb26-463" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
+<span id="cb26-464"><a href="#cb26-464" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-465"><a href="#cb26-465" aria-hidden="true" tabindex="-1"></a><span class="fu">geo_morph_rda</span>(<span class="at">analysis_data =</span> morphmatrix,</span>
+<span id="cb26-466"><a href="#cb26-466" aria-hidden="true" tabindex="-1"></a>              <span class="at">geodata =</span> geomatrix,</span>
+<span id="cb26-467"><a href="#cb26-467" aria-hidden="true" tabindex="-1"></a>              <span class="at">blocks =</span> <span class="st">"all"</span>,</span>
+<span id="cb26-468"><a href="#cb26-468" aria-hidden="true" tabindex="-1"></a>              <span class="at">env_vars =</span> <span class="cn">NULL</span>,</span>
+<span id="cb26-469"><a href="#cb26-469" aria-hidden="true" tabindex="-1"></a>              <span class="at">permutations =</span> <span class="dv">999</span>,</span>
+<span id="cb26-470"><a href="#cb26-470" aria-hidden="true" tabindex="-1"></a>              <span class="at">scale_data =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb26-471"><a href="#cb26-471" aria-hidden="true" tabindex="-1"></a>              <span class="at">env_cor_threshold =</span> <span class="fl">0.95</span>,</span>
+<span id="cb26-472"><a href="#cb26-472" aria-hidden="true" tabindex="-1"></a>              <span class="at">file_formats =</span> <span class="st">"jpg"</span>,</span>
+<span id="cb26-473"><a href="#cb26-473" aria-hidden="true" tabindex="-1"></a>              <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb26-474"><a href="#cb26-474" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-475"><a href="#cb26-475" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-476"><a href="#cb26-476" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`env_vars`** — environmental variables to use as constraints; <span class="in">`NULL`</span> auto-selects all <span class="in">`bio*`</span> columns.</span>
+<span id="cb26-477"><a href="#cb26-477" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`scale_data`** — whether to standardize morphological and environmental data before fitting.</span>
+<span id="cb26-478"><a href="#cb26-478" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`env_cor_threshold`** — correlation cutoff above which redundant environmental variables are dropped before the analysis.</span>
+<span id="cb26-479"><a href="#cb26-479" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-480"><a href="#cb26-480" aria-hidden="true" tabindex="-1"></a><span class="fu">### geo_enm()</span></span>
+<span id="cb26-481"><a href="#cb26-481" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-482"><a href="#cb26-482" aria-hidden="true" tabindex="-1"></a>Ecological Niche Modelling: fits a presence/background model per taxon (with a spatial buffer, cross-validation folds, and permutation-based variable importance), optionally mapped with country/state borders.</span>
+<span id="cb26-483"><a href="#cb26-483" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-484"><a href="#cb26-484" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
+<span id="cb26-485"><a href="#cb26-485" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-486"><a href="#cb26-486" aria-hidden="true" tabindex="-1"></a><span class="fu">geo_enm</span>(<span class="at">geodata =</span> geomatrix,</span>
+<span id="cb26-487"><a href="#cb26-487" aria-hidden="true" tabindex="-1"></a>        <span class="at">buffer_km =</span> <span class="dv">100</span>,</span>
+<span id="cb26-488"><a href="#cb26-488" aria-hidden="true" tabindex="-1"></a>        <span class="at">pa_ratio =</span> <span class="dv">2</span>,</span>
+<span id="cb26-489"><a href="#cb26-489" aria-hidden="true" tabindex="-1"></a>        <span class="at">folds =</span> <span class="dv">5</span>,</span>
+<span id="cb26-490"><a href="#cb26-490" aria-hidden="true" tabindex="-1"></a>        <span class="at">min_occ =</span> <span class="dv">3</span>,</span>
+<span id="cb26-491"><a href="#cb26-491" aria-hidden="true" tabindex="-1"></a>        <span class="at">importance_perm =</span> <span class="dv">10</span>,</span>
+<span id="cb26-492"><a href="#cb26-492" aria-hidden="true" tabindex="-1"></a>        <span class="at">seed =</span> <span class="dv">123</span>,</span>
+<span id="cb26-493"><a href="#cb26-493" aria-hidden="true" tabindex="-1"></a>        <span class="at">show_country_states =</span> <span class="cn">NULL</span>,</span>
+<span id="cb26-494"><a href="#cb26-494" aria-hidden="true" tabindex="-1"></a>        <span class="at">inset =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb26-495"><a href="#cb26-495" aria-hidden="true" tabindex="-1"></a>        <span class="at">save =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb26-496"><a href="#cb26-496" aria-hidden="true" tabindex="-1"></a>        <span class="at">file_formats =</span> <span class="st">"jpg"</span>,</span>
+<span id="cb26-497"><a href="#cb26-497" aria-hidden="true" tabindex="-1"></a>        <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb26-498"><a href="#cb26-498" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-499"><a href="#cb26-499" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-500"><a href="#cb26-500" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`buffer_km`** — radius (km) around occurrences used to define the background/pseudo-absence area.</span>
+<span id="cb26-501"><a href="#cb26-501" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`pa_ratio`** — ratio of background/pseudo-absence points to presence points.</span>
+<span id="cb26-502"><a href="#cb26-502" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`folds`** — number of cross-validation folds.</span>
+<span id="cb26-503"><a href="#cb26-503" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`min_occ`** — minimum number of occurrences required to model a taxon.</span>
+<span id="cb26-504"><a href="#cb26-504" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`importance_perm`** — number of permutations used to estimate variable importance.</span>
+<span id="cb26-505"><a href="#cb26-505" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-506"><a href="#cb26-506" aria-hidden="true" tabindex="-1"></a><span class="fu">### geo_niche_overlap()</span></span>
+<span id="cb26-507"><a href="#cb26-507" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-508"><a href="#cb26-508" aria-hidden="true" tabindex="-1"></a>Quantifies niche overlap between taxa in environmental space (e.g. Schoener's D-type metrics), with a similarity/equivalence test based on randomization.</span>
+<span id="cb26-509"><a href="#cb26-509" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-510"><a href="#cb26-510" aria-hidden="true" tabindex="-1"></a><span class="in">```{r eval = FALSE}</span></span>
+<span id="cb26-511"><a href="#cb26-511" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-512"><a href="#cb26-512" aria-hidden="true" tabindex="-1"></a><span class="fu">geo_niche_overlap</span>(<span class="at">geodata =</span> geomatrix,</span>
+<span id="cb26-513"><a href="#cb26-513" aria-hidden="true" tabindex="-1"></a>                  <span class="at">var_threshold =</span> <span class="fl">0.95</span>,</span>
+<span id="cb26-514"><a href="#cb26-514" aria-hidden="true" tabindex="-1"></a>                  <span class="at">cor_cutoff =</span> <span class="fl">0.8</span>,</span>
+<span id="cb26-515"><a href="#cb26-515" aria-hidden="true" tabindex="-1"></a>                  <span class="at">grid_size =</span> <span class="dv">100</span>,</span>
+<span id="cb26-516"><a href="#cb26-516" aria-hidden="true" tabindex="-1"></a>                  <span class="at">iterations =</span> <span class="dv">1000</span>,</span>
+<span id="cb26-517"><a href="#cb26-517" aria-hidden="true" tabindex="-1"></a>                  <span class="at">alpha =</span> <span class="fl">0.05</span>,</span>
+<span id="cb26-518"><a href="#cb26-518" aria-hidden="true" tabindex="-1"></a>                  <span class="at">min_occ =</span> <span class="dv">3</span>,</span>
+<span id="cb26-519"><a href="#cb26-519" aria-hidden="true" tabindex="-1"></a>                  <span class="at">n_cores =</span> <span class="dv">1</span>,</span>
+<span id="cb26-520"><a href="#cb26-520" aria-hidden="true" tabindex="-1"></a>                  <span class="at">seed =</span> <span class="dv">123</span>,</span>
+<span id="cb26-521"><a href="#cb26-521" aria-hidden="true" tabindex="-1"></a>                  <span class="at">save =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb26-522"><a href="#cb26-522" aria-hidden="true" tabindex="-1"></a>                  <span class="at">file_formats =</span> <span class="st">"jpg"</span>,</span>
+<span id="cb26-523"><a href="#cb26-523" aria-hidden="true" tabindex="-1"></a>                  <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb26-524"><a href="#cb26-524" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-525"><a href="#cb26-525" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-526"><a href="#cb26-526" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`var_threshold`** — variance-explained threshold used when reducing environmental variables (e.g. via PCA) before building the niche space.</span>
+<span id="cb26-527"><a href="#cb26-527" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`cor_cutoff`** — correlation cutoff for dropping redundant environmental variables.</span>
+<span id="cb26-528"><a href="#cb26-528" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`grid_size`** — resolution of the environmental-space grid used to estimate niche overlap.</span>
+<span id="cb26-529"><a href="#cb26-529" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`iterations`** — number of randomizations for the overlap significance test.</span>
+<span id="cb26-530"><a href="#cb26-530" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**`n_cores`** — number of cores used for parallel computation.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
